@@ -1,0 +1,19 @@
+{
+  "name": "ISSE - Institute of Soft Skills & Employability",
+  "short_name": "ISSE",
+  "description": "Professionalising workforce readiness and employability training globally.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f172a",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/ISSE.jpg",
+      "sizes": "192x192 512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

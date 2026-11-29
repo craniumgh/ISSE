@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+
+# Allow all major search engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Disallow sensitive paths (if any in future)
+Disallow: /admin/
+Disallow: /config/
+
+# Sitemap location
+Sitemap: https://isse-global.org/sitemap.xml
+
+# Crawl delay
+Crawl-delay: 1 

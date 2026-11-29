@@ -1,0 +1,123 @@
+export const storyCategories = [
+    "All",
+    "Employability & Career",
+    "Trade & SME Export",
+    "TVET & Technical Skills",
+    "Leadership & Soft Skills",
+    "Climate & Sustainability"
+];
+
+export const allStories = [
+    {
+        id: "sarah-okafor",
+        name: "Sarah Okafor",
+        role: "Pilot Program Graduate",
+        country: "Ghana",
+        location: "Accra, Ghana",
+        category: "Employability & Career",
+        program: "Global Employability & Workplace Communication",
+        quote: "The ISSE curriculum didn't just teach me skills; it transformed how I approach complex problems in the modern workplace. I feel truly future-ready.",
+        fullStory: "Before joining the ISSE pilot cohort, Sarah struggled with communicating complex technical ideas in high-stakes professional interviews. Through intensive cross-cultural modules and peer simulations, she gained the confidence and demonstrable problem-solving acumen required to secure a remote business analyst role with an international logistics firm within two months of graduation.",
+        image: "/mockup_3.jpg",
+        impact: "Upskilled in 8 weeks",
+        date: "Cohort 2025-A"
+    },
+    {
+        id: "kwesi-mensah",
+        name: "Kwesi Mensah",
+        role: "SME Founder & Entrepreneur",
+        country: "Kenya",
+        location: "Nairobi, Kenya",
+        category: "Trade & SME Export",
+        program: "Trade & Global Business Skills",
+        quote: "Through the SME Export Readiness program, I've been able to scale my business beyond national borders with confidence and ethical leadership.",
+        fullStory: "Kwesi ran an organic agro-processing business that catered solely to local retail. With the ISSE Export Readiness and International Trade Essentials modules, Kwesi learned tariff scheduling, packaging standards for European exports, and digital contract execution. His enterprise now exports dried organic fruits across East Africa and Europe.",
+        image: "/mockup_5.jpg",
+        impact: "Expanded to 2 countries",
+        date: "Cohort 2024-C"
+    },
+    {
+        id: "dr-elena-rossi",
+        name: "Dr. Elena Rossi",
+        role: "Institutional Dean & Partner",
+        country: "United Kingdom",
+        location: "Manchester, United Kingdom",
+        category: "TVET & Technical Skills",
+        program: "TVET & Higher Education Alignment",
+        quote: "Collaborating with ISSE has allowed our university to offer industry-aligned curriculum that directly impacts our students' employability.",
+        fullStory: "Dr. Rossi spearheaded a collaboration between her department and ISSE to integrate practical soft skills and ethical leadership directly into their technical STEM curricula. Graduate employment rates within 6 months of course completion rose from 68% to 92% across the pilot cohort.",
+        image: "/mockup_66.jpg",
+        impact: "300+ Students impacted",
+        date: "Institutional Partner"
+    },
+    {
+        id: "jean-paul-ebene",
+        name: "Jean-Paul Ebene",
+        role: "Mechatronics Apprentice",
+        country: "Cameroon",
+        location: "Douala, Cameroon",
+        category: "TVET & Technical Skills",
+        program: "Applied Technical Apprenticeship Track",
+        quote: "ISSE bridged the gap between academic theory and the actual robotics and diagnostic equipment used on modern assembly lines.",
+        fullStory: "Jean-Paul had completed a vocational diploma but found that local industrial employers required certified hands-on diagnostic competency. Through ISSE Cameroon's integrated TVET apprenticeship, he completed 120 hours of simulated lab workshops and joined an international automotive manufacturing partner as a certified automation technician.",
+        image: "/isse_skills_gap.jpg",
+        impact: "100% Industry Certified",
+        date: "Cohort 2025-B"
+    },
+    {
+        id: "amara-chukwuma",
+        name: "Amara Chukwuma",
+        role: "Digital Project Manager",
+        country: "Nigeria",
+        location: "Lagos, Nigeria",
+        category: "Leadership & Soft Skills",
+        program: "Human Capital & Collaborative Leadership",
+        quote: "Managing remote teams across multiple time zones requires high emotional intelligence and agile communication that standard schools never teach.",
+        fullStory: "Amara transitioned from traditional office administration to managing decentralized fintech projects across West Africa and the UK. ISSE's modules on cross-cultural negotiation, crisis management, and empathetic team leadership gave her the frameworks to boost her team's sprint velocity by 40%.",
+        image: "/isse_pillar_softskills.jpg",
+        impact: "40% Velocity Boost",
+        date: "Cohort 2025-A"
+    },
+    {
+        id: "marcus-thorne",
+        name: "Marcus Thorne",
+        role: "Clean Energy Project Associate",
+        country: "Canada",
+        location: "Toronto, Canada",
+        category: "Climate & Sustainability",
+        program: "Climate Literacy & Sustainable Enterprise",
+        quote: "The green economy needs professionals who understand both commercial viability and carbon impact. ISSE taught me exactly that.",
+        fullStory: "Marcus joined ISSE Canada's Sustainable Futures track to pivot into clean infrastructure consulting. The hands-on project feasibility studies and circular economy modeling enabled him to lead community solar integration assessments for municipal utilities in Ontario.",
+        image: "/isse_pillar_sustainability.jpg",
+        impact: "Led 3 Solar Projects",
+        date: "Cohort 2024-B"
+    },
+    {
+        id: "zainab-al-mansoori",
+        name: "Zainab Al-Mansoori",
+        role: "Cross-Border E-Commerce Lead",
+        country: "Global",
+        location: "Dubai & East Africa",
+        category: "Trade & SME Export",
+        program: "International E-Commerce & Customs Logistics",
+        quote: "Understanding global supply chains, international trade law, and digital payments gave my boutique brand an instant international launchpad.",
+        fullStory: "Starting from artisanal textile manufacturing, Zainab scaled direct-to-consumer fulfillment into three new regional markets by applying ISSE's cross-border logistics frameworks, HS code classification standards, and currency hedging strategies.",
+        image: "/isse_pillar_entrepreneurship.jpg",
+        impact: "300% Revenue Growth",
+        date: "Cohort 2025-B"
+    },
+    {
+        id: "david-ogundimu",
+        name: "David Ogundimu",
+        role: "Junior Software Engineer",
+        country: "Nigeria",
+        location: "Abuja, Nigeria",
+        category: "Employability & Career",
+        program: "Digital Professionalism & Remote Work Skills",
+        quote: "I had coding skills, but ISSE taught me how to present code reviews, collaborate in distributed teams, and handle client meetings seamlessly.",
+        fullStory: "David participated in the ISSE Employability Accelerator. Within three weeks of completing the portfolio architecture and asynchronous remote communication drills, he landed a full-time position with a Canadian health-tech startup.",
+        image: "/isse_pillar_employability.jpg",
+        impact: "Hired in 3 Weeks",
+        date: "Cohort 2025-C"
+    }
+];

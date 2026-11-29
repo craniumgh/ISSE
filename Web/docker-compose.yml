@@ -1,0 +1,7 @@
+services:
+  react-app:
+    build: .
+    container_name: react-app
+    restart: unless-stopped
+    ports:
+      - "8080:80"

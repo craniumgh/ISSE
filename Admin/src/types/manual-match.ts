@@ -1,0 +1,20 @@
+export type UserManualMatch = {
+  manual_match_id: number;
+  user_id: number;
+  matched_user_id: number;
+  admin_id: number;
+  admin_note: string | null;
+  status: string;
+  match_date: string;
+  created_at: string;
+  updated_at: string;
+  full_name: string;
+  age: number | null;
+  gender: string;
+  city: string;
+  height_cm: number;
+  religion: string;
+  profession: string;
+  highest_education: string;
+  primary_photo: string | null;
+};

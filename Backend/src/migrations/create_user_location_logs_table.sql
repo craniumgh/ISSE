@@ -1,0 +1,30 @@
+-- Create tbl_user_location_logs for tracking user movement, app open locations, and 30-minute heartbeats
+
+CREATE TABLE IF NOT EXISTS `tbl_user_location_logs` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `user_id` VARCHAR(64) NOT NULL,
+  `user_type` ENUM('client', 'yaar', 'admin') NOT NULL DEFAULT 'client',
+  `latitude` DECIMAL(10, 8) NOT NULL,
+  `longitude` DECIMAL(11, 8) NOT NULL,
+  `accuracy` FLOAT NULL DEFAULT NULL,
+  `altitude` FLOAT NULL DEFAULT NULL,
+  `speed` FLOAT NULL DEFAULT NULL,
+  `heading` FLOAT NULL DEFAULT NULL,
+  `address` VARCHAR(500) NULL DEFAULT NULL,
+  `city` VARCHAR(100) NULL DEFAULT NULL,
+  `state` VARCHAR(100) NULL DEFAULT NULL,
+  `country` VARCHAR(100) NULL DEFAULT 'India',
+  `postal_code` VARCHAR(20) NULL DEFAULT NULL,
+  `area` VARCHAR(150) NULL DEFAULT NULL,
+  `source` ENUM('app_open', 'heartbeat_30m', 'manual_update', 'booking_ping', 'onboarding') NOT NULL DEFAULT 'app_open',
+  `battery_level` INT NULL DEFAULT NULL,
+  `is_mocked` TINYINT(1) NOT NULL DEFAULT 0,
+  `device_info` VARCHAR(255) NULL DEFAULT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  INDEX `idx_user_location_user_created` (`user_id`, `created_at` DESC),
+  INDEX `idx_user_location_type_created` (`user_type`, `created_at` DESC),
+  INDEX `idx_user_location_city` (`city`),
+  INDEX `idx_user_location_created_at` (`created_at` DESC)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

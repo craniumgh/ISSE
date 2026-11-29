@@ -1,0 +1,39 @@
+{
+  "name": "isse-backend",
+  "version": "1.0.0",
+  "description": "ISSE backend API and socket server",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-sesv2": "^3.742.0",
+    "axios": "^1.7.9",
+    "bcrypt": "^5.1.1",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dayjs": "^1.11.10",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "firebase-admin": "^12.4.1",
+    "form-data": "^4.0.0",
+    "googleapis": "^144.0.0",
+    "heic-convert": "^2.1.0",
+    "html-pdf-node": "^1.0.0",
+    "joi": "^17.13.1",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.0",
+    "mysql2": "^3.12.0",
+    "node-cache": "^5.1.2",
+    "node-cron": "^4.0.1",
+    "node-fetch": "^3.2.0",
+    "nodemailer": "^6.9.16",
+    "qrcode": "^1.0.1",
+    "razorpay": "^2.9.5",
+    "sharp": "^0.33.5",
+    "socket.io": "^4.8.1"
+  }
+}
