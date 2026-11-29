@@ -1,0 +1,344 @@
+<!DOCTYPE HTML
+    PUBLIC "-//W3C//DTD XHTML 1.0 Transitional //EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html dir="<%= copy.dir %>" lang="<%= copy.lang %>" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml"
+    xmlns:o="urn:schemas-microsoft-com:office:office">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="x-apple-disable-message-reformatting">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title><%= copy.subject %></title>
+
+    <style type="text/css">
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+        /*  Reset styles  */
+        body,
+        table,
+        td,
+        p,
+        a,
+        li,
+        blockquote {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+
+        table,
+        td {
+            mso-table-lspace: 0pt;
+            mso-table-rspace: 0pt;
+        }
+
+        img {
+            -ms-interpolation-mode: bicubic;
+            border: 0;
+            outline: none;
+            text-decoration: none;
+        }
+
+        a,
+        a[href],
+        a:hover,
+        a:link,
+        a:visited {
+            text-decoration: none !important;
+            color: #f24b5f;
+        }
+
+        .link {
+            text-decoration: underline !important;
+        }
+
+        p,
+        p:visited {
+            font-size: 15px;
+            line-height: 24px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+            text-decoration: none;
+            color: #333333;
+            margin: 0;
+        }
+
+        h1 {
+            font-size: 28px;
+            line-height: 34px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            text-decoration: none;
+            color: #1a1a1a;
+            margin: 0;
+        }
+
+        h2 {
+            font-size: 20px;
+            line-height: 26px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            text-decoration: none;
+            color: #1a1a1a;
+            margin: 0;
+        }
+
+        /* OTP Container Styles */
+        .otp-container {
+            background: linear-gradient(135deg, #111111 0%, #1f1f1f 45%, #f24b5f 100%);
+            border-radius: 16px;
+            padding: 30px 20px;
+            margin: 30px 0;
+            text-align: center;
+            border-top: 6px solid #ffcc05;
+            box-shadow: 0 12px 32px rgba(17, 17, 17, 0.18);
+        }
+
+        .otp-label {
+            font-size: 14px;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            opacity: 0.95;
+        }
+
+        .otp-code {
+            font-size: 42px;
+            font-weight: 700;
+            color: #111111;
+            letter-spacing: 12px;
+            font-family: 'Courier New', 'Monaco', monospace;
+            margin: 15px 0;
+            background-color: #ffffff;
+            padding: 20px 30px;
+            border-radius: 12px;
+            display: inline-block;
+            border: 3px solid #ffcc05;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+            text-align: center;
+            min-width: 280px;
+        }
+
+        .otp-expiry {
+            font-size: 13px;
+            color: #ffffff;
+            margin-top: 15px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .otp-expiry-icon {
+            display: inline-block;
+            margin-right: 5px;
+            font-size: 14px;
+        }
+
+        /* Security Notice */
+        .security-notice {
+            background-color: #fff8df;
+            border-left: 4px solid #f24b5f;
+            padding: 15px 20px;
+            margin: 25px 0;
+            border-radius: 4px;
+        }
+
+        .security-notice p {
+            font-size: 13px;
+            line-height: 20px;
+            color: #666666;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+        }
+
+        .security-icon {
+            display: inline-block;
+            margin-right: 8px;
+            font-size: 16px;
+        }
+
+        /* Button Styles */
+        .button {
+            display: inline-block;
+            padding: 14px 32px;
+            background-color: #f24b5f;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            text-decoration: none;
+            border-radius: 8px;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        /* Responsive */
+        @media only screen and (max-width: 600px) {
+            .container {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+
+            .otp-code {
+                font-size: 32px;
+                letter-spacing: 8px;
+                padding: 15px 20px;
+                min-width: 240px;
+            }
+
+            h1 {
+                font-size: 24px;
+                line-height: 30px;
+            }
+
+            p {
+                font-size: 14px;
+                line-height: 22px;
+            }
+        }
+
+        .ExternalClass p,
+        .ExternalClass span,
+        .ExternalClass font,
+        .ExternalClass td {
+            line-height: 100%;
+        }
+
+        .ExternalClass {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body
+    style="text-align: center; margin: 0; padding: 0; -webkit-text-size-adjust: 100%; background-color: #f7f4ef; color: #000000"
+    align="center">
+    <div style="text-align: center; padding: 20px 0;">
+        <!-- Main Container -->
+        <table align="center" class="container"
+            style="text-align: center; vertical-align: top; width: 600px; max-width: 600px; background-color: #ffffff; border-radius: 8px; overflow: hidden; border: 1px solid #eee2bf; box-shadow: 0 8px 24px rgba(17, 17, 17, 0.08);"
+            width="600">
+            <tbody>
+                <!--  Logo Section  -->
+                <tr>
+                    <td style="width: 100%; vertical-align: top; padding: 30px 20px 20px 20px;" width="100%">
+                        <img style="width: 180px; max-width: 180px; height: auto; text-align: center; object-fit: contain;"
+                            alt="InstaYaar Logo" src="https://app.instayaar.com/logo.png" align="center" width="180">
+                    </td>
+                </tr>
+
+                <!-- Header Section -->
+                <tr>
+                    <td style="width: 100%; vertical-align: top; padding: 10px 40px 20px 40px;" width="100%">
+                        <h1
+                            style="font-size: 28px; line-height: 34px; font-family: 'Poppins', sans-serif; font-weight: 600; text-decoration: none; color: #1a1a1a; margin: 0;">
+                            <%= copy.title %>
+                        </h1>
+                    </td>
+                </tr>
+
+                <!-- Content Section -->
+                <tr>
+                    <td style="width: 100%; vertical-align: top; padding: 0 40px 30px 40px;" width="100%">
+                        <p
+                            style="font-size: 15px; line-height: 24px; margin-bottom: 25px; font-family: 'Poppins', sans-serif; font-weight: 400; text-decoration: none; color: #333333;">
+                            <%= copy.greeting %><br><br>
+                            <%= copy.intro %>
+                        </p>
+
+                        <!-- OTP Display Container -->
+                        <table align="center" width="100%" style="margin: 0;">
+                            <tr>
+                                <td align="center" style="padding: 0;">
+                                    <div class="otp-container">
+                                        <div class="otp-label"><%= copy.otpLabel %></div>
+                                        <div class="otp-code">
+                                            <%= otp %>
+                                        </div>
+                                        <div class="otp-expiry">
+                                            <span class="otp-expiry-icon">⏱</span>
+                                            <%= copy.validFor %>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Security Notice -->
+                        <div class="security-notice">
+                            <p
+                                style="font-size: 13px; line-height: 20px; color: #666666; font-family: 'Poppins', sans-serif; margin: 0;">
+                                <span class="security-icon">🔒</span>
+                                <strong><%= copy.securityTitle %></strong> <%= copy.securityText %>
+                            </p>
+                        </div>
+
+                        <p
+                            style="font-size: 14px; line-height: 22px; margin-top: 25px; margin-bottom: 10px; font-family: 'Poppins', sans-serif; font-weight: 400; text-decoration: none; color: #666666;">
+                            <%= copy.ignoreText %>
+                        </p>
+
+                        <!-- Signature -->
+                        <div
+                            style="padding-top: 30px; text-align: left; border-top: 1px solid #e5e5e5; margin-top: 30px;">
+                            <p
+                                style="margin: 0 0 5px 0; font-family: 'Poppins', sans-serif; font-weight: 500; color: #1a1a1a; font-size: 15px;">
+                                <%= copy.regards %>
+                            </p>
+                            <p
+                                style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 400; color: #666666; font-size: 15px;">
+                                <%= copy.team %>
+                            </p>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Footer Section -->
+        <table align="center" class="container"
+            style="text-align: center; vertical-align: top; width: 600px; max-width: 600px; background: linear-gradient(135deg, #111111 0%, #1f1f1f 50%, #f24b5f 100%); border-top: 5px solid #ffcc05; border-radius: 8px; margin-top: 20px; box-shadow: 0 8px 24px rgba(17, 17, 17, 0.12);"
+            width="600">
+            <tbody>
+                <tr>
+                    <td style="width: 100%; vertical-align: top; padding: 30px 40px;" width="100%">
+                        <p
+                            style="margin: 0 0 10px 0; text-align: center; color: #ffffff; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 16px;">
+                            <%= copy.helpTitle %>
+                        </p>
+                        <p
+                            style="margin: 0 0 15px 0; text-align: center; color: #ffffff; font-family: 'Poppins', sans-serif; font-weight: 400; font-size: 14px; opacity: 0.95;">
+                            <%= copy.helpText %>
+                        </p>
+                        <a href="#"
+                            style="color: #ffffff; text-decoration: underline; text-align: center; display: inline-block; font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 14px;">
+                            <%= copy.contactSupport %>
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Additional Footer Info -->
+        <table align="center" class="container"
+            style="text-align: center; vertical-align: top; width: 600px; max-width: 600px; margin-top: 15px;"
+            width="600">
+            <tbody>
+                <tr>
+                    <td style="width: 100%; vertical-align: top; padding: 20px 40px;" width="100%">
+                        <p
+                            style="margin: 0; text-align: center; color: #999999; font-family: 'Poppins', sans-serif; font-weight: 300; font-size: 12px; line-height: 18px;">
+                            <%= copy.automated %><br>
+                            &copy; <%= new Date().getFullYear() %> InstaYaar. <%= copy.rights %>
+                        </p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+
+</html>

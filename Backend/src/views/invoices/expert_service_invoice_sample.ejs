@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Service Invoice - <%= invoiceNumber %></title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 0;
+        background: #f8fafc;
+        color: #0f172a;
+        font-family: 'Inter', sans-serif;
+        font-size: 13px;
+        line-height: 1.5;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px;
+        background: #ffffff;
+        min-height: 297mm; /* A4 Height */
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 2px solid #f1f5f9;
+        padding-bottom: 24px;
+        margin-bottom: 24px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand-logo {
+        width: 44px;
+        height: 44px;
+        background: linear-gradient(135deg, #0d9488, #0f766e);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 800;
+        font-size: 20px;
+        box-shadow: 0 4px 10px rgba(13, 148, 136, 0.2);
+      }
+      .brand-details h1 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 800;
+        color: #0f172a;
+        letter-spacing: -0.5px;
+      }
+      .brand-details p {
+        margin: 2px 0 0 0;
+        font-size: 11px;
+        color: #64748b;
+        font-weight: 500;
+      }
+      .doc-meta {
+        text-align: right;
+      }
+      .doc-type-badge {
+        display: inline-block;
+        background: #ccfbf1;
+        color: #0f766e;
+        padding: 6px 14px;
+        border-radius: 30px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 12px;
+        border: 1px solid #99f6e4;
+      }
+      .doc-number {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+        color: #0f172a;
+      }
+      .doc-date {
+        margin: 4px 0 0 0;
+        font-size: 12px;
+        color: #64748b;
+      }
+      .billing-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        margin-bottom: 32px;
+      }
+      .billing-section h3 {
+        margin: 0 0 10px 0;
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: #94a3b8;
+        letter-spacing: 0.8px;
+        border-bottom: 1px solid #f1f5f9;
+        padding-bottom: 6px;
+      }
+      .billing-section p {
+        margin: 0 0 6px 0;
+        font-size: 13px;
+        color: #334155;
+        line-height: 1.4;
+      }
+      .billing-section .name {
+        font-weight: 700;
+        color: #0f172a;
+        font-size: 14px;
+      }
+      .billing-section .gstin, .billing-section .contact {
+        font-size: 12px;
+        color: #64748b;
+      }
+      .booking-summary-bar {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 16px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 32px;
+      }
+      .booking-info-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .booking-info-label {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #94a3b8;
+        letter-spacing: 0.5px;
+      }
+      .booking-info-value {
+        font-size: 13px;
+        font-weight: 600;
+        color: #0f172a;
+      }
+      .items-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 32px;
+      }
+      .items-table th {
+        background: #f1f5f9;
+        color: #475569;
+        font-weight: 700;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 12px 16px;
+        text-align: left;
+        border-bottom: 2px solid #e2e8f0;
+      }
+      .items-table th.num, .items-table td.num {
+        text-align: right;
+      }
+      .items-table td {
+        padding: 14px 16px;
+        border-bottom: 1px solid #e2e8f0;
+        vertical-align: top;
+        font-size: 13px;
+        color: #334155;
+      }
+      .items-table td .item-title {
+        font-weight: 600;
+        color: #0f172a;
+        margin-bottom: 4px;
+      }
+      .items-table td .item-desc {
+        font-size: 11px;
+        color: #64748b;
+        line-height: 1.4;
+      }
+      .breakdown-section {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 32px;
+      }
+      .breakdown-table {
+        width: 320px;
+        border-collapse: collapse;
+      }
+      .breakdown-table td {
+        padding: 8px 12px;
+        font-size: 12px;
+        color: #475569;
+      }
+      .breakdown-table td.num {
+        text-align: right;
+        font-weight: 600;
+        color: #0f172a;
+      }
+      .breakdown-table tr.total-row td {
+        border-top: 2px solid #e2e8f0;
+        padding-top: 14px;
+        font-size: 15px;
+        font-weight: 800;
+        color: #0f172a;
+      }
+      .breakdown-table tr.total-row td.num {
+        color: #0d9488;
+        font-size: 18px;
+      }
+      .status-stamp {
+        border: 3px double #0d9488;
+        color: #0d9488;
+        background: rgba(13, 148, 136, 0.05);
+        font-size: 14px;
+        font-weight: 800;
+        text-transform: uppercase;
+        padding: 8px 16px;
+        border-radius: 8px;
+        display: inline-block;
+        letter-spacing: 1px;
+        transform: rotate(-3deg);
+        margin-top: 12px;
+      }
+      .disclaimer-box {
+        background: #f8fafc;
+        border-left: 4px solid #0d9488;
+        padding: 16px;
+        border-radius: 0 12px 12px 0;
+        margin-bottom: 32px;
+        font-size: 11px;
+        color: #64748b;
+        line-height: 1.6;
+      }
+      .disclaimer-box strong {
+        color: #334155;
+      }
+      .footer {
+        border-top: 1px solid #f1f5f9;
+        padding-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        color: #94a3b8;
+      }
+      .footer-links a {
+        color: #0d9488;
+        text-decoration: none;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div>
+        <!-- Header -->
+        <div class="header">
+          <div class="brand">
+            <div class="brand-logo">EP</div>
+            <div class="brand-details">
+              <h1><%= expertName %></h1>
+              <p>Independent Yaar Partner on InstaYaar</p>
+            </div>
+          </div>
+          <div class="doc-meta">
+            <div class="doc-type-badge">Service Invoice</div>
+            <div class="doc-number"><%= invoiceNumber %></div>
+            <div class="doc-date">Date: <%= invoiceDate %></div>
+          </div>
+        </div>
+
+        <!-- Billing details -->
+        <div class="billing-grid">
+          <div class="billing-section">
+            <h3>Issued By (Service Provider)</h3>
+            <p class="name"><%= expertName %></p>
+            <p><%= expertAddress %></p>
+            <p class="gstin">GSTIN: <%= expertGstin %></p>
+            <p class="contact">Email: <%= expertEmail %> | Phone: <%= expertPhone %></p>
+          </div>
+          <div class="billing-section">
+            <h3>Billed To (Client)</h3>
+            <p class="name"><%= customerName %></p>
+            <p><%= customerAddress %></p>
+            <p class="contact">Email: <%= customerEmail %></p>
+            <p class="contact">Phone: <%= customerPhone %></p>
+          </div>
+        </div>
+
+        <!-- Booking details -->
+        <div class="booking-summary-bar">
+          <div class="booking-info-item">
+            <div class="booking-info-label">Booking Reference</div>
+            <div class="booking-info-value"><%= bookingCode %></div>
+          </div>
+          <div class="booking-info-item">
+            <div class="booking-info-label">Service Date</div>
+            <div class="booking-info-value"><%= serviceDate %></div>
+          </div>
+          <div class="booking-info-item">
+            <div class="booking-info-label">Platform Marketplace</div>
+            <div class="booking-info-value">InstaYaar</div>
+          </div>
+          <div class="booking-info-item">
+            <div class="booking-info-label">Payment Status</div>
+            <div class="booking-info-value">Paid online via InstaYaar</div>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <table class="items-table">
+          <thead>
+            <tr>
+              <th>Description of Service Provided</th>
+              <th class="num">Rate (INR)</th>
+              <th class="num">Amount (INR)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="item-title"><%= serviceName %></div>
+                <div class="item-desc">Full service delivery including cleaning materials, specialized tools, and expert labor under service booking <%= bookingCode %>.</div>
+              </td>
+              <td class="num"><%= serviceAmount %></td>
+              <td class="num"><%= serviceAmount %></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Total breakdown -->
+        <div class="breakdown-section">
+          <div style="display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; width: 100%;">
+            <div class="status-stamp">Invoice Paid</div>
+          </div>
+          <table class="breakdown-table">
+            <tr>
+              <td>Gross Service Value:</td>
+              <td class="num">Rs. <%= serviceAmount %></td>
+            </tr>
+            <tr>
+              <td>Taxes / GST:</td>
+              <td class="num">Rs. <%= serviceTax %></td>
+            </tr>
+            <tr class="total-row">
+              <td>Total Invoice Value:</td>
+              <td class="num">Rs. <%= totalInvoice %></td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="disclaimer-box">
+          <strong>Service Provider Agreement Notice:</strong><br />
+          This invoice represents a direct transaction between the Client and the independent Service Yaar. 
+          The payment has been collected and processed by Joshful Apps Pvt Ltd (InstaYaar) acting solely as an escrow aggregator and collection agent. 
+          For any quality queries, guarantee claims, or support relating directly to this service delivery, please contact the Yaar using the details above or route via InstaYaar Support.
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="footer">
+        <div>Generated under Yaar Service Agreement on InstaYaar.</div>
+        <div class="footer-links">
+          <span>Support & Resolution: </span><a href="https://InstaYaar.com" target="_blank">InstaYaar.com</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

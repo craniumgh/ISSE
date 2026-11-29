@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title><%= title %> - <%= invoiceNumber %></title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: #f8fafc;
+        color: #0f172a;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 13px;
+        line-height: 1.5;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .container {
+        max-width: 800px;
+        min-height: 297mm;
+        margin: 0 auto;
+        padding: 40px;
+        background: #ffffff;
+      }
+      .header {
+        display: table;
+        width: 100%;
+        border-bottom: 2px solid #f1f5f9;
+        padding-bottom: 24px;
+        margin-bottom: 24px;
+      }
+      .brand, .doc-meta { display: table-cell; vertical-align: top; }
+      .doc-meta { text-align: right; width: 260px; }
+      .brand-row { display: table; }
+      .brand-logo-wrap, .brand-details { display: table-cell; vertical-align: middle; }
+      .brand-logo-wrap {
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+        background: <%= presentation.accent %>;
+        text-align: center;
+        vertical-align: middle;
+      }
+      .brand-logo {
+        width: 44px;
+        height: 44px;
+        margin: 4px;
+        object-fit: contain;
+        border-radius: 9px;
+        background: #ffffff;
+      }
+      .brand-fallback {
+        color: #ffffff;
+        font-size: 18px;
+        font-weight: 900;
+        line-height: 52px;
+      }
+      .brand-details { padding-left: 12px; }
+      .brand-details h1 {
+        margin: 0;
+        color: #0f172a;
+        font-size: 20px;
+        font-weight: 900;
+        letter-spacing: 0;
+      }
+      .brand-details p {
+        margin: 2px 0 0;
+        color: #64748b;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .doc-type-badge {
+        display: inline-block;
+        margin-bottom: 12px;
+        border: 1px solid <%= presentation.badgeText %>;
+        border-radius: 30px;
+        background: <%= presentation.badgeBg %>;
+        color: <%= presentation.badgeText %>;
+        padding: 6px 14px;
+        font-size: 11px;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+      .doc-number { margin: 0; font-size: 15px; font-weight: 900; color: #0f172a; }
+      .doc-date { margin: 4px 0 0; font-size: 12px; color: #64748b; }
+      .billing-grid {
+        display: table;
+        width: 100%;
+        margin-bottom: 28px;
+      }
+      .billing-section {
+        display: table-cell;
+        width: 50%;
+        vertical-align: top;
+        padding-right: 28px;
+      }
+      .billing-section:last-child { padding-right: 0; padding-left: 28px; }
+      .billing-section h3 {
+        margin: 0 0 10px;
+        border-bottom: 1px solid #f1f5f9;
+        padding-bottom: 6px;
+        color: #94a3b8;
+        font-size: 11px;
+        font-weight: 900;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+      }
+      .billing-section p { margin: 0 0 6px; color: #334155; font-size: 12px; line-height: 1.45; }
+      .billing-section .name { color: #0f172a; font-size: 14px; font-weight: 900; }
+      .summary-bar {
+        display: table;
+        width: 100%;
+        margin-bottom: 28px;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        background: #f8fafc;
+      }
+      .summary-item {
+        display: table-cell;
+        width: 33.33%;
+        padding: 14px 16px;
+        vertical-align: top;
+      }
+      .summary-label {
+        margin-bottom: 4px;
+        color: #94a3b8;
+        font-size: 10px;
+        font-weight: 900;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+      .summary-value { color: #0f172a; font-size: 12px; font-weight: 800; word-break: break-word; }
+      .section-title { margin: 0 0 10px; color: #0f172a; font-size: 14px; font-weight: 900; }
+      table { width: 100%; border-collapse: collapse; }
+      .items-table { margin-bottom: 24px; }
+      .items-table th {
+        border-bottom: 2px solid #e2e8f0;
+        background: #f1f5f9;
+        color: #475569;
+        font-size: 11px;
+        font-weight: 900;
+        letter-spacing: 0.5px;
+        padding: 12px 16px;
+        text-align: left;
+        text-transform: uppercase;
+      }
+      .items-table th.num, .items-table td.num { text-align: right; }
+      .items-table td {
+        border-bottom: 1px solid #e2e8f0;
+        color: #334155;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 13px 16px;
+        vertical-align: top;
+      }
+      .total-row {
+        display: table;
+        width: 100%;
+        margin: 22px 0;
+      }
+      .stamp-cell, .total-cell { display: table-cell; vertical-align: middle; }
+      .stamp {
+        display: inline-block;
+        border: 3px double <%= presentation.accent %>;
+        border-radius: 8px;
+        background: #ffffff;
+        color: <%= presentation.accent %>;
+        font-size: 14px;
+        font-weight: 900;
+        letter-spacing: 1px;
+        padding: 8px 16px;
+        text-transform: uppercase;
+        transform: rotate(-3deg);
+      }
+      .total-box {
+        min-width: 310px;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .total-box-row { display: table; width: 100%; }
+      .total-label, .total-value {
+        display: table-cell;
+        padding: 14px 16px;
+        font-weight: 900;
+        vertical-align: middle;
+      }
+      .total-label { color: #475569; background: #f8fafc; }
+      .total-value { color: <%= presentation.accent %>; font-size: 19px; text-align: right; }
+      .note {
+        margin-top: 22px;
+        border-left: 4px solid <%= presentation.accent %>;
+        border-radius: 0 12px 12px 0;
+        background: #f8fafc;
+        color: #64748b;
+        font-size: 11px;
+        line-height: 1.6;
+        padding: 15px 16px;
+      }
+      .footer {
+        margin-top: 32px;
+        border-top: 1px solid #f1f5f9;
+        padding-top: 18px;
+        display: table;
+        width: 100%;
+        color: #94a3b8;
+        font-size: 10px;
+      }
+      .footer div { display: table-cell; }
+      .footer div:last-child { text-align: right; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="brand">
+          <div class="brand-row">
+            <div class="brand-logo-wrap">
+              <% if (logoDataUri) { %>
+                <img class="brand-logo" src="<%= logoDataUri %>" alt="<%= platformProfile.brandName %>" />
+              <% } else { %>
+                <div class="brand-fallback">KD</div>
+              <% } %>
+            </div>
+            <div class="brand-details">
+              <h1><%= presentation.issuerName %></h1>
+              <p><%= presentation.issuerSubtitle %></p>
+            </div>
+          </div>
+        </div>
+        <div class="doc-meta">
+          <div class="doc-type-badge"><%= title %></div>
+          <p class="doc-number"><%= invoiceNumber %></p>
+          <p class="doc-date"><%= issuedAtDisplay %></p>
+        </div>
+      </div>
+
+      <div class="billing-grid">
+        <div class="billing-section">
+          <h3><%= presentation.issuerHeading %></h3>
+          <p class="name"><%= presentation.issuerName %></p>
+          <p><%= presentation.issuerAddress %></p>
+          <p>GSTIN: <%= presentation.issuerGstin %></p>
+          <p><%= presentation.issuerEmail %> | <%= presentation.issuerPhone %></p>
+        </div>
+        <div class="billing-section">
+          <h3><%= presentation.recipientHeading %></h3>
+          <p class="name"><%= presentation.recipientName %></p>
+          <p><%= presentation.recipientAddress %></p>
+          <p>Email: <%= presentation.recipientEmail %></p>
+          <p>Phone: <%= presentation.recipientPhone %></p>
+        </div>
+      </div>
+
+      <div class="summary-bar">
+        <div class="summary-item">
+          <div class="summary-label">Reference</div>
+          <div class="summary-value"><%= bookingCode || bookingId || jobApplicationId || "-" %></div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-label">Transaction</div>
+          <div class="summary-value"><%= transactionId || "-" %></div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-label">Document</div>
+          <div class="summary-value"><%= title %></div>
+        </div>
+      </div>
+
+      <div class="section-title">Document Details</div>
+      <table class="items-table">
+        <thead><tr><th>Information</th><th class="num">Value</th></tr></thead>
+        <tbody>
+          <% details.forEach(function(row) { %>
+            <tr><td><%= row.label %></td><td class="num"><%= row.value %></td></tr>
+          <% }) %>
+        </tbody>
+      </table>
+
+      <div class="section-title">Amount Breakup</div>
+      <table class="items-table">
+        <thead><tr><th>Description</th><th class="num">Amount</th></tr></thead>
+        <tbody>
+          <% amounts.forEach(function(row) { %>
+            <tr><td><%= row.label %></td><td class="num"><%= row.value %></td></tr>
+          <% }) %>
+        </tbody>
+      </table>
+
+      <% if (refundExplanation && refundExplanation.rows && refundExplanation.rows.length) { %>
+        <div class="section-title"><%= refundExplanation.title || "Refund Calculation" %></div>
+        <table class="items-table">
+          <tbody>
+            <% refundExplanation.rows.forEach(function(row) { %>
+              <tr><td><%= row.label %></td><td class="num"><%= row.value %></td></tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+
+      <div class="total-row">
+        <div class="stamp-cell"><span class="stamp"><%= presentation.statusStamp %></span></div>
+        <div class="total-cell">
+          <div class="total-box">
+            <div class="total-box-row">
+              <div class="total-label"><%= totalLabel || "Total" %></div>
+              <div class="total-value"><%= totalDisplay %></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note"><%= note %></div>
+
+      <div class="footer">
+        <div><%= platformProfile.legalName %> | GSTIN: <%= platformProfile.gstin %></div>
+        <div><%= presentation.supportText %></div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,73 @@
+export type Match = {
+  match_id: number;
+  user_id: number;
+  matched_user_id: number;
+  match_date: string;
+  match_day: string;
+  batch_number: number;
+  compatibility_score: number;
+  combined_score: number;
+  match_status: string;
+  user_email: string;
+  matched_user_email: string;
+  user_name: string;
+  matched_user_name: string;
+  user_profile_pic?: string | null;
+  matched_user_profile_pic?: string | null;
+  matched_user_community?: string;
+  created_at?: string;
+};
+
+
+export type UserForMatch = {
+  user_id: number;
+  email: string;
+  mobile_number: string;
+  full_name: string;
+  age: number | null;
+  gender: string;
+  city: string;
+  account_status: string;
+  subscription_status: string | null;
+  photo_count: number;
+  document_count: number;
+  kundli_count: number;
+  total_matches?: number;
+  ai_matches_count?: number;
+  manual_matches_count?: number;
+  profile: {
+    profile_id: number;
+    user_id: number;
+    full_name: string;
+    date_of_birth: string;
+    age: number | null;
+    gender: string;
+    marital_status: string;
+    city: string;
+    state: string;
+    country: string;
+    height_cm: number;
+    religion: string;
+    profession: string;
+    highest_education: string;
+    primary_photo_id: number | null;
+    ai_matches: number;
+    manual_search: number;
+    bonus_matches: number | boolean;
+    [key: string]: any;
+  } | null;
+  photos: Array<{
+    photo_id: number;
+    user_id: number;
+    photo_url: string;
+    photo_path: string;
+    is_primary: number;
+    is_verified: number;
+    display_order: number;
+    upload_date: string;
+  }>;
+  documents: any[];
+  kundli: any;
+  preferences: any;
+  subscriptions: any[];
+};

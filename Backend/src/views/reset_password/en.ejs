@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <!-- Bootstrap & Font Awesome -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <link rel="icon" href="/bg%20logo.png" type="image/x-icon" />
+  <title>Reset Password</title>
+</head>
+<style type="text/css">
+  * {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    font-family: ambit_regular;
+    word-break: break-word;
+  }
+
+  ul {
+    padding-left: 0px;
+    margin-bottom: 0px;
+    list-style: none;
+  }
+
+  a,
+  a:hover {
+    text-decoration: none;
+  }
+
+  .ct_body_bg {
+    /* background: #f4f0ef; */
+    background: linear-gradient(180deg, #f4f0ef 0%, #ffffff 46.5%, #f4f0ef 100%);
+  }
+
+  input[type="password"]::-ms-reveal,
+  input[type="password"]::-ms-clear {
+    display: none;
+  }
+
+  /* Chrome, Safari, Edge, Opera */
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  /* Firefox */
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+
+  :root {
+    --black: #282828;
+    --text-clr_444: #444444;
+    --yellow: #facc15;
+    --blue: #39a1ff;
+    --dark_yellow: #ffc107;
+    --red: #dc2626;
+    --light_yellow: #facc151a;
+    --light_red: #fef2f2;
+    --green: #28a54c;
+    --light_orange: #ff7878;
+    --light_blue: #eff6ff;
+    --dark_blue: #0000ff;
+    --light_green: #28a54c1a;
+    --text_clr_858A9B: #858a9b;
+  }
+
+  .ct_text_op_05 {
+    opacity: 0.5;
+  }
+
+  .ct_text_op_07 {
+    opacity: 0.7;
+  }
+
+  .ct_text_clr_858A9B {
+    color: var(--text_clr_858A9B);
+  }
+
+  .ct_dark_grey_text {
+    color: #595c5f;
+  }
+
+  .ct_grey_text {
+    color: #666;
+  }
+
+  .ct_light_orange_text {
+    color: var(--light_orange);
+  }
+
+  @font-face {
+    font-family: ambit_regular;
+    src: url(fonts/Ambit_Regular.otf);
+  }
+
+  @font-face {
+    font-family: ambit_semibold;
+    src: url(fonts/Ambit_SemiBold.otf);
+  }
+
+  @font-face {
+    font-family: ambit_bold;
+    src: url(fonts/Ambit_Bold.otf);
+  }
+
+  .ct_ff_ambit_regular {
+    font-family: ambit_regular;
+  }
+
+
+  /* all font color S */
+  .ct_yellow_text {
+    color: var(--yellow);
+  }
+
+  .ct_dark_yellow_text {
+    color: var(--dark_yellow);
+  }
+
+  .ct_green_text {
+    color: var(--green);
+  }
+
+  .ct_dark_blue_text {
+    color: var(--dark_blue);
+  }
+
+  .ct_red_text {
+    color: var(--red);
+  }
+
+  .ct_text_clr_444 {
+    color: var(--text-clr_444);
+  }
+
+  .ct_text_black {
+    color: var(--black);
+  }
+
+  /* all font color E*/
+  /* All img size css S */
+  .ct_img_30 {
+    width: 30px;
+    height: 30px;
+    object-fit: cover;
+    border-radius: 100px;
+  }
+
+  .ct_img_40 {
+    width: 40px;
+    height: 40px;
+    border-radius: 5px;
+    cursor: pointer;
+    object-fit: cover;
+  }
+
+  /* All img size css E */
+
+  /* All font Weight Css S */
+  .ct_fw_300 {
+    font-weight: 300;
+  }
+
+  .ct_fw_400 {
+    font-weight: 400;
+  }
+
+  .ct_fw_500 {
+    font-weight: 500;
+  }
+
+  .ct_fw_600 {
+    font-weight: 600;
+  }
+
+  .ct_fw_700 {
+    font-weight: 700;
+  }
+
+  .ct_fw_800 {
+    font-weight: 800;
+  }
+
+  .ct_fw_900 {
+    font-weight: 900;
+  }
+
+  /* All font Weight Css E */
+
+  /* all font size css S */
+  .ct_fs_14 {
+    font-size: 14px;
+  }
+
+  .ct_fs_16 {
+    font-size: 16px;
+  }
+
+  .ct_fs_18 {
+    font-size: 18px;
+  }
+
+  .ct_fs_20 {
+    font-size: 20px;
+  }
+
+  .ct_fs_24 {
+    font-size: 24px;
+  }
+
+  .ct_fs_28 {
+    font-size: 28px;
+  }
+
+  .ct_fs_44 {
+    font-size: 44px;
+  }
+
+  .ct_fs_22 {
+    font-size: 22px;
+  }
+
+  /* all font size css E */
+
+  /* Custom Scroll Css C */
+  .ct_custom_scroll::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  /* Track */
+  .ct_custom_scroll::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  /* Handle */
+  .ct_custom_scroll::-webkit-scrollbar-thumb {
+    background: #888;
+  }
+
+  /* Handle on hover */
+  .ct_custom_scroll::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+
+  /* Custom Scroll Css E */
+
+  /* all padding css S */
+  .ct_px_30 {
+    padding-inline: 30px;
+  }
+
+  .ct_py_100 {
+    padding-block: 100px;
+  }
+
+  .ct_p_40 {
+    padding: 40px;
+  }
+
+  .ct_py_28_px_20 {
+    padding: 28px 20px;
+  }
+
+  .ct_p_20 {
+    padding: 20px;
+  }
+
+  .ct_mb_60 {
+    margin-bottom: 60px;
+  }
+
+  /* all padding css E */
+
+  .form-control:focus {
+    box-shadow: unset;
+    border-color: var(--black);
+  }
+
+  .ct_show_eye {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+  }
+
+  .ct_input_icon_left {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+  }
+
+  .ct_input_ps_40 {
+    padding-left: 40px;
+  }
+
+  .ct_input_pe_40 {
+    padding-right: 40px;
+  }
+
+  .ct_input_icon_left img {
+    width: 18px;
+    margin-top: -2px;
+  }
+
+  .ct_white_bg {
+    background-color: #ffffff;
+  }
+
+  .ct_border_radius_15 {
+    border-radius: 15px;
+  }
+
+  .ct_border_radius_10 {
+    border-radius: 10px;
+  }
+
+  .ct_border_clr_e6e6e6 {
+    border: 1px solid #e6e6e6;
+  }
+
+  .ct_border_clr_D2D5DB {
+    border: 1px solid #d2d5db;
+  }
+
+  .ct_input {
+    height: 52px;
+    border: 1px solid #e1e1e1;
+    border-radius: 10px;
+  }
+
+  .ct_input::placeholder {
+    color: #666;
+  }
+
+  .ct_black_btn {
+    padding: 13px 30px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    outline: none;
+    border: 1px solid var(--black);
+    background-color: var(--black);
+    position: relative;
+    z-index: 1;
+    white-space: nowrap;
+    transition: 0.4s ease all;
+    color: #fff;
+    overflow: hidden;
+  }
+
+  .ct_black_btn:before {
+    content: "";
+    position: absolute;
+    inset: 0px;
+    width: 100%;
+    border-radius: 10px;
+    height: 100%;
+    transform: scale(0);
+    transition: 0.4s ease all;
+    background-color: #fff;
+    z-index: -1;
+  }
+
+  .ct_black_btn:hover:before {
+    transform: scale(1);
+  }
+
+  .ct_black_btn:hover {
+    color: var(--black);
+  }
+
+  .ct_black_btn:hover svg path {
+    stroke: var(--black);
+  }
+
+  .ct_outline_btn {
+    padding: 13px 30px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    border-radius: 10px;
+    outline: none;
+    border: 1px solid var(--black);
+    background-color: transparent;
+    position: relative;
+    z-index: 1;
+    transition: 0.4s ease all;
+    color: #000;
+    overflow: hidden;
+  }
+
+  .ct_outline_btn:before {
+    content: "";
+    position: absolute;
+    inset: 0px;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    transform: scale(0);
+    transition: 0.4s ease all;
+    background-color: var(--black);
+    z-index: -1;
+  }
+
+  .ct_outline_btn:hover:before {
+    transform: scale(1);
+  }
+
+  .ct_outline_btn:hover {
+    color: #fff;
+  }
+
+  textarea {
+    resize: none;
+  }
+
+  /* Login css S */
+  section.ct_login_main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .ct_login_left {
+    display: none;
+  }
+
+  .ct_login_right {
+    background: #ffffff;
+    max-width: 500px;
+    width: 100%;
+    padding: 50px 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    position: relative;
+  }
+
+  .ct_logo_top {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .ct_logo_top img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+  }
+
+  .ct_form_title {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  /* Login css E */
+
+  @media screen and (max-width: 576px) {
+    .ct_login_right {
+      padding: 40px 25px;
+    }
+
+    .ct_logo_top img {
+      width: 80px;
+      height: 80px;
+    }
+  }
+
+  @media screen and (max-width: 767px) {
+    .ct_fs_44 {
+      font-size: 28px;
+    }
+  }
+</style>
+
+
+<body>
+  <div id="loaderOverlay"></div>
+
+  <section class="ct_login_main">
+    <div class="ct_login_right">
+      <div class="ct_logo_top">
+        <img src="/bg%20logo.png" alt="InstaYaar Logo">
+      </div>
+
+      <div class="ct_form_title">
+        <h4 class="ct_fs_44 ct_fw_600">Reset Password</h4>
+      </div>
+
+      <form id="resetPasswordForm">
+        <div class="form-group mb-4 position-relative">
+          <div class="ct_input_icon_left">
+            <img src="/bg%20logo.png" alt="">
+          </div>
+          <input type="password" id="newPassword" placeholder="New password"
+            class="form-control ct_input ct_input_ps_40 ct_input_pe_40" />
+          <i class="fa-solid fa-eye-slash ct_show_eye" onclick="togglePassword('newPassword', this)"></i>
+        </div>
+
+        <div class="form-group mb-4 position-relative">
+          <div class="ct_input_icon_left">
+            <img src="/bg%20logo.png" alt="">
+          </div>
+          <input type="password" id="confirmPassword" placeholder="Confirm password"
+            class="form-control ct_input ct_input_ps_40 ct_input_pe_40" />
+          <i class="fa-solid fa-eye-slash ct_show_eye" onclick="togglePassword('confirmPassword', this)"></i>
+        </div>
+
+        <div class="mt-5">
+          <button type="submit" id="submitButton" class="ct_black_btn w-100">Save Password</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+  <script>
+    function togglePassword(fieldId, iconElement) {
+      const field = document.getElementById(fieldId);
+      if (field.type === "password") {
+        field.type = "text";
+        iconElement.classList.remove("fa-eye-slash");
+        iconElement.classList.add("fa-eye");
+      } else {
+        field.type = "password";
+        iconElement.classList.remove("fa-eye");
+        iconElement.classList.add("fa-eye-slash");
+      }
+    }
+
+    document.getElementById("resetPasswordForm").addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      const newPassword = document.getElementById("newPassword").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+      const urlParams = new URLSearchParams(window.location.search);
+      const token = urlParams.get("token");
+
+      if (!newPassword || !confirmPassword) {
+        toastr.error("Please fill in both fields.");
+        return;
+      }
+
+      if (newPassword !== confirmPassword) {
+        toastr.error("Passwords do not match.");
+        return;
+      }
+
+      if (!validatePassword(newPassword)) {
+        toastr.error("Password must be at least 8 characters and include at least 1 lowercase letter, 1 uppercase letter, 1 number, and 1 special character.");
+        return;
+      }
+
+      const loaderOverlay = document.getElementById("loaderOverlay");
+      loaderOverlay.style.display = "flex";
+
+      try {
+        const param_url_key = window.location.pathname.split('/')[1];
+
+        // Handle restaurant route which has /restaurant/auth/ prefix
+        const resetPasswordUrl = param_url_key === 'restaurant'
+          ? `/${param_url_key}/auth/reset-password`
+          : `/${param_url_key}/reset-password`;
+
+        const successResetUrl = param_url_key === 'restaurant'
+          ? `/${param_url_key}/auth/success-reset`
+          : `/${param_url_key}/success-reset`;
+
+        const response = await fetch(resetPasswordUrl, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ token, newPassword: newPassword }),
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          toastr.success("Password reset successfully.");
+          setTimeout(() => {
+            window.location.href = successResetUrl;
+          }, 1000);
+        } else {
+          toastr.error(result.message || "Something went wrong.");
+        }
+      } catch (error) {
+        toastr.error("Error: " + error.message);
+      } finally {
+        loaderOverlay.style.display = "none";
+      }
+    });
+
+    function validatePassword(password) {
+      const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#\$%&'*+./:;<=>?^_`{|}~])[A-Za-z\d!@#\$%&'*+./:;<=>?^_`{|}~]{8,}$/;
+      return passwordRegex.test(password);
+    }
+  </script>
+
+</body>
+
+</html>
